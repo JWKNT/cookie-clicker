@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=20261009-reading-folio">
-    <link rel="stylesheet" href="assets/tools.css?v=20261225-platforms">
+    <link rel="stylesheet" href="assets/tools.css?v=20261226-reference">
   </head>
   <body>
     <a class="skip-link" href="#downloads">Skip to downloads</a>
@@ -83,28 +83,32 @@
               </ol>
             </section>
           </div>
-          <details class="tool-details">
-            <summary>Verification and removal</summary>
-            <p>The patcher downloads the current build and checks every file against its published SHA-256 digest. It does not change your save.</p>
-            <p>If the patcher does not find the game, drag the Cookie Clicker folder into its window. If macOS blocks the file, Control-click it and select Open.</p>
-            <p>Run the patcher with <code>--verify</code> to check an installation, or with <code>--uninstall</code> to remove Cookie Monster+. An earlier copy moves to <code>mods/.cookie-monster-plus-backups</code>. The Workshop copy of Cookie Monster stays unchanged. If both mods are on, only Cookie Monster+ runs.</p>
-            <p class="tool-hash"><span>SHA-256</span> <code>2ff91611596da4032f1dcffaed209b0ab1805520b5da16790876777fb949b7a7</code></p>
-          </details>
-          <details class="tool-details">
-            <summary>Browser version</summary>
-            <p>In the browser version of the game, open the developer console and enter this line:</p>
-            <p><code>Game.LoadMod('https://jehlp.net/cookie-clicker/mod/main.js')</code></p>
-            <p>The mod does not stay installed after you reload the page.</p>
-          </details>
-          <details class="tool-details">
-            <summary>Changes in 2.053.21</summary>
-            <p>This version corrects the ascension planner and the Godzamok trades. It buys on every frame and runs at full speed when you hide the game window. It also spends heavenly chips on the Unshackled upgrades.</p>
-          </details>
-          <details class="tool-details">
-            <summary>Build from source</summary>
-            <p>The folder <code>source/cookie-monster-plus</code> contains the full source. Node.js 22 or newer is necessary.</p>
-            <p>Run <code>npm ci</code>, <code>npm test</code> and <code>npm run build:mod</code> in that folder. The build writes <code>mod/main.js</code>, which is identical to the published file.</p>
-          </details>
+          <div class="tool-reference">
+            <details class="tool-details">
+              <summary>Verification and removal</summary>
+              <p>The patcher downloads the current build and checks every file against its published SHA-256 digest. It does not change your save.</p>
+              <p>If the patcher does not find the game, drag the Cookie Clicker folder into its window. If macOS blocks the file, Control-click it and select Open.</p>
+              <p>Run the patcher with <code>--verify</code> to check an installation, or with <code>--uninstall</code> to remove Cookie Monster+. An earlier copy moves to <code>mods/.cookie-monster-plus-backups</code>. The Workshop copy of Cookie Monster stays unchanged. If both mods are on, only Cookie Monster+ runs.</p>
+              <p class="tool-hash"><span>SHA-256</span> <code>2ff91611596da4032f1dcffaed209b0ab1805520b5da16790876777fb949b7a7</code></p>
+            </details>
+            <div>
+              <details class="tool-details">
+                <summary>Browser version</summary>
+                <p>In the browser version of the game, open the developer console and enter this line:</p>
+                <p class="browser-command"><code>Game.LoadMod('https://jehlp.net/cookie-clicker/mod/main.js')</code></p>
+                <p>The mod does not stay installed after you reload the page.</p>
+              </details>
+              <details class="tool-details">
+                <summary>Changes in 2.053.21</summary>
+                <p>This version corrects the ascension planner and the Godzamok trades. It buys on every frame and runs at full speed when you hide the game window. It also spends heavenly chips on the Unshackled upgrades.</p>
+              </details>
+              <details class="tool-details">
+                <summary>Build from source</summary>
+                <p>The folder <code>source/cookie-monster-plus</code> contains the full source. Node.js 22 or newer is necessary.</p>
+                <p>Run <code>npm ci</code>, <code>npm test</code> and <code>npm run build:mod</code> in that folder. The build writes <code>mod/main.js</code>, which is identical to the published file.</p>
+              </details>
+            </div>
+          </div>
         </article>
       </section>
     </main>

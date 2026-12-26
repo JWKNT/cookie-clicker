@@ -29,8 +29,29 @@
 .platforms div:last-child { border-bottom:1px solid var(--line); }
 .platforms dt { color:var(--ink); font-weight:600; }
 .platforms dd { margin:0; }
+@media screen and (min-width:66rem) {
+  .tools-shell { width:var(--site-frame-width); }
+}
+.tool-details summary { font-weight:600; color:var(--muted-strong); }
+.tool-details[open] summary { background:var(--surface-blue); }
+.tool-details > p { text-align:start; hyphens:manual; }
+.browser-command code, .tool-hash code {
+  display:block;
+  font-size:var(--text-meta);
+  padding:.625rem .75rem;
+  border-left:2px solid var(--line-strong);
+  user-select:all;
+}
+.tool-hash { grid-template-columns:minmax(0, 1fr); gap:.375rem; }
+.tool-hash span { color:var(--muted); }
+.tool-hash code { word-break:break-all; }
 @container (min-width:54rem) {
-  .installation { grid-template-columns:minmax(0, 1fr) 17rem; }
+  .installation, .tool-reference {
+    display:grid;
+    grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap:2.5rem;
+    align-items:start;
+  }
   .installation .tools-note { grid-column:2; grid-row:1; }
   .installation section { grid-column:1; grid-row:1; }
 }
