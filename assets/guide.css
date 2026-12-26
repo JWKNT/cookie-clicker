@@ -86,10 +86,27 @@ table.values { font:var(--text-ui)/1.45 var(--ui, var(--serif)); }
 .purchase-example :is(th, td) { vertical-align:middle; padding:.5rem .625rem; }
 .purchase-example th { background:var(--surface); }
 .purchase-example tr + tr { border-top:1px solid var(--line); }
-.purchase-example td:last-child { font-size:1rem; }
+/* One scale for both totals. Follow the same order in the key, the
+   addition and the bar, so the comparison still works without color. */
+.purchase-example { --save-color:var(--blue); --payback-color:var(--tone-ochre); }
+.split-key { display:none; }
+.purchase-example td:nth-child(3) { font-size:1rem; }
+@container (min-width:57rem) {
+  /* Extend just this comparison into the same margin as the timeline. */
+  .purchase-example { clear:right; width:calc(100% + var(--side-gap) + var(--side)); max-width:none; }
+  .purchase-example .split-key { display:table-cell; width:calc(var(--side-gap) + var(--side)); padding-left:var(--side-gap); }
+  .split-key .repay-time { margin-left:1rem; }
+  .time-split { display:flex; height:.65rem; background:var(--line); }
+  .time-split::before, .time-split::after { content:""; }
+  .time-split::before { width:calc(100% * var(--saving) / var(--longest)); background:var(--save-color); }
+  .time-split::after { width:calc(100% * var(--payback) / var(--longest)); background:var(--payback-color); border-left:1px solid var(--paper); }
+  .save-time::before, .repay-time::before { content:""; display:inline-block; width:.65em; height:.65em; margin-right:.3em; }
+  .save-time::before { background:var(--save-color); }
+  .repay-time::before { background:var(--payback-color); }
+}
 @container (max-width:29rem) {
   .purchase-example :is(th, td) { padding:.375rem .25rem; }
-  .purchase-example td:last-child { font-size:.875rem; }
+  .purchase-example td:nth-child(3) { font-size:.875rem; }
 }
 table.values th { color:var(--muted-strong); font-weight:600; }
 table.values td { font-variant-numeric:tabular-nums lining-nums; }
@@ -104,6 +121,11 @@ table.values :is(th, td):not(:first-child) { text-align:right; }
     display:grid; grid-template-columns:auto 1fr; gap:.2rem .75rem;
     margin-top:-2.4rem; margin-bottom:.9rem;
   }
+  .contents ol { list-style:decimal-leading-zero; padding-left:2.25em; }
+  .contents li { margin:0; border-bottom:1px solid var(--line); }
+  .contents li:last-child { border-bottom:0; }
+  .contents li::marker { color:var(--blue); font:var(--text-meta)/1.5 var(--mono); }
+  .contents a { display:block; padding:.18rem .25rem; }
   .in-paper-label { font-weight:700; }
   .in-paper-item { grid-column:2; }
   .in-paper-item > [aria-hidden] { display:none; }

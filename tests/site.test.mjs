@@ -118,9 +118,11 @@ test('the numbers of the text are the calculated numbers', () => {
     const saving = price / 100;
     const payback = price / increase;
     const total = saving + payback;
+    assert.ok(html.includes('style="--saving:' + saving + ';--payback:' + payback + '"'), 'durations on the bar');
     quoted(`\\(E = ${saving} + ${payback} = ${total}\\)`, 'purchase example');
     return total;
   });
+  assert.ok(html.includes('style="--longest:' + Math.max(...totals) + '"'), 'shared scale for both totals');
   quoted(`The sum of its saving and payback times is ${totals[1] - totals[0]} seconds shorter`, 'time difference');
   const base = goldenInterval();
   const both = goldenInterval({ luckyDay: true, serendipity: true });

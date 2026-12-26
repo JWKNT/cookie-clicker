@@ -12,7 +12,7 @@
 }
 -->
 <section id="start" class="tour-start">
-<p class="tour-lead">In Orteil’s <cite>Cookie Clicker</cite>, you can buy buildings to bake more cookies. Should you buy the next item or save for a better one?</p>
+<p class="tour-lead">In Orteil’s <cite>Cookie Clicker</cite>, you can buy buildings to bake more cookies. You can buy the next item now or save for a better one.</p>
 <p>The same question comes up with golden cookies, heavenly chips and ascension. <a href="paper.pdf">The paper proves each rule</a> for a simplified model. In the full game, these rules are estimates.</p>
 <p><a href="tools.html">Cookie Monster+</a> uses these rules to play automatically.</p>
 </section>
@@ -25,11 +25,11 @@
 \[ E_i = \frac{p_i}{c} + \frac{p_i}{\Delta_i}. \]</div>
 <p>The first term of \(E_i\) is the time you need to save for the item. The second is the <dfn>payback time</dfn>, the time the item needs to earn back its price.</p>
 <p>At an income of 100 cookies per second, buy the item that costs 1,000 cookies first. The sum of its saving and payback times is 2.5 seconds shorter.</p>
-<table class="values purchase-example" aria-label="Two purchases at an income of 100 cookies per second">
-  <thead><tr><th scope="col">Price</th><th scope="col">Added income</th><th scope="col">Saving and payback time (seconds)</th></tr></thead>
+<table class="values purchase-example" style="--longest:112.5" aria-label="Two purchases at an income of 100 cookies per second">
+  <thead><tr><th scope="col">Price</th><th scope="col">Added income</th><th scope="col">Saving and payback time (seconds)</th><th class="split-key" aria-hidden="true"><span class="save-time">Saving</span> <span class="repay-time">Payback</span></th></tr></thead>
   <tbody>
-    <tr><td>1,000</td><td>10</td><td>\(E = 10 + 100 = 110\)</td></tr>
-    <tr><td>5,000</td><td>80</td><td>\(E = 50 + 62.5 = 112.5\)</td></tr>
+    <tr><td>1,000</td><td>10</td><td>\(E = 10 + 100 = 110\)</td><td class="split-key" aria-hidden="true"><span class="time-split" style="--saving:10;--payback:100" aria-hidden="true"></span></td></tr>
+    <tr><td>5,000</td><td>80</td><td>\(E = 50 + 62.5 = 112.5\)</td><td class="split-key" aria-hidden="true"><span class="time-split" style="--saving:50;--payback:62.5" aria-hidden="true"></span></td></tr>
   </tbody>
 </table>
 <figure class="side">{{fig:orders}}<figcaption>Rule 1 and the fastest order for the three items.</figcaption></figure>
