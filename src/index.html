@@ -23,8 +23,16 @@
 <p>To buy \(A\) first, you save \(p_A\) at income \(c\), then \(p_B\) at income \(c + \Delta_A\). Either order leaves you with the same income and an empty bank. Choose the faster order.</p>
 <div class="statement"><p class="statement-title">Rule 1</p><p>Buy \(A\) first if \(E_A &lt; E_B\), where</p>
 \[ E_i = \frac{p_i}{c} + \frac{p_i}{\Delta_i}. \]</div>
+<p>The first term of \(E_i\) is the time you need to save for the item. The second is the <dfn>payback time</dfn>, the time the item needs to earn back its price.</p>
+<p>At an income of 100 cookies per second, buy the item that costs 1,000 cookies first. The sum of its saving and payback times is 2.5 seconds shorter.</p>
+<table class="values purchase-example" aria-label="Two purchases at an income of 100 cookies per second">
+  <thead><tr><th scope="col">Price</th><th scope="col">Added income</th><th scope="col">Saving and payback time (seconds)</th></tr></thead>
+  <tbody>
+    <tr><td>1,000</td><td>10</td><td>\(E = 10 + 100 = 110\)</td></tr>
+    <tr><td>5,000</td><td>80</td><td>\(E = 50 + 62.5 = 112.5\)</td></tr>
+  </tbody>
+</table>
 <figure class="side">{{fig:orders}}<figcaption>Rule 1 and the fastest order for the three items.</figcaption></figure>
-<p>The first term of \(E_i\) is the time you need to save for the item. The second is the <dfn>payback time</dfn>, the time the item needs to earn back its price. At an income of 100, an item of 1,000 cookies that adds 10 has \(E = 10 + 100 = 110\) seconds. An item of 5,000 cookies that adds 80 has \(E = 50 + 62.5 = 112.5\) seconds, so it goes second.</p>
 <p>With three items the rule can lose time. Start with an income of 1 and an empty bank. The items A, B and C cost 3, 5 and 6 cookies and add 1, 4 and 6. The rule buys A, B, C in \(13/2\) seconds. The order B, C, A takes \(356/55\) seconds, which is 0.4% less.</p>
 <p>For a fixed list of items, a method that goes through the sets of bought items finds the fastest order. In the game each purchase changes other prices and gains, so Rule 1 is an estimate there.</p>
 <p>If you can afford either item but cannot buy both, buy the one with the larger \(\Delta_i\) first.</p>

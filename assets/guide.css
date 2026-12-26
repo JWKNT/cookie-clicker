@@ -82,6 +82,15 @@ a:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
 .side figcaption { margin-top:.5rem; color:var(--muted-strong); text-align:left; -webkit-hyphens:manual; hyphens:manual; }
 .side table { max-width:21rem; border-top:1px solid var(--line-strong); }
 table.values { font:var(--text-ui)/1.45 var(--ui, var(--serif)); }
+.purchase-example { margin:.5rem 0 1.25rem; border-block:1px solid var(--line-strong); }
+.purchase-example :is(th, td) { vertical-align:middle; padding:.5rem .625rem; }
+.purchase-example th { background:var(--surface); }
+.purchase-example tr + tr { border-top:1px solid var(--line); }
+.purchase-example td:last-child { font-size:1rem; }
+@container (max-width:29rem) {
+  .purchase-example :is(th, td) { padding:.375rem .25rem; }
+  .purchase-example td:last-child { font-size:.875rem; }
+}
 table.values th { color:var(--muted-strong); font-weight:600; }
 table.values td { font-variant-numeric:tabular-nums lining-nums; }
 table.values :is(th, td):not(:first-child) { text-align:right; }

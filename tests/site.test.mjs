@@ -114,6 +114,14 @@ test('each section has one margin item beside its text, and five have a referenc
 
 test('the numbers of the text are the calculated numbers', () => {
   const quoted = (value, where) => assert.ok(plain.includes(value), `${where}: "${value}" is not in the text`);
+  const totals = [[1000, 10], [5000, 80]].map(([price, increase]) => {
+    const saving = price / 100;
+    const payback = price / increase;
+    const total = saving + payback;
+    quoted(`\\(E = ${saving} + ${payback} = ${total}\\)`, 'purchase example');
+    return total;
+  });
+  quoted(`The sum of its saving and payback times is ${totals[1] - totals[0]} seconds shorter`, 'time difference');
   const base = goldenInterval();
   const both = goldenInterval({ luckyDay: true, serendipity: true });
   quoted(`The mean wait is ${number(base.mean)} seconds`, 'wait without upgrades');

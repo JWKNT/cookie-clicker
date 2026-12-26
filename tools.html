@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=20261009-reading-folio">
-    <link rel="stylesheet" href="assets/tools.css">
+    <link rel="stylesheet" href="assets/tools.css?v=20261225-platforms">
   </head>
   <body>
     <a class="skip-link" href="#downloads">Skip to downloads</a>
@@ -57,17 +57,32 @@
             </div>
           </header>
           <p>Cookie Monster+ adds autoplay to Cookie Monster. It follows the <a href="./">guide</a> to buy items and plan ascensions. You can switch clicking, purchases and each minigame on or off.</p>
-          <aside class="tools-note">
-            <h2>Before installing</h2>
-            <p>Use Python 3.9 or newer. Back up your save and turn off other autoplay mods. Two mods that buy and click at the same time can interfere.</p>
-          </aside>
-          <h2>Steam installation</h2>
-          <ol class="tool-steps">
-            <li>Subscribe to Cookie Monster in the Steam Workshop. Start Cookie Clicker once.</li>
-            <li>Download the patcher and extract the archive.</li>
-            <li>Double-click <code>Install Cookie Monster Plus.command</code> on macOS or the <code>.bat</code> file on Windows. On Linux, run <code>python3 install_cookie_monster_plus.py</code>.</li>
-            <li>Restart Cookie Clicker. The autoplay settings are in Options, under Cookie Monster.</li>
-          </ol>
+          <div class="installation">
+            <aside class="tools-note">
+              <h2>Before installing</h2>
+              <ul>
+                <li>Use Python 3.9 or newer.</li>
+                <li>Back up your save.</li>
+                <li>Turn off other autoplay mods.</li>
+              </ul>
+              <p>Two mods that buy and click at the same time can interfere.</p>
+            </aside>
+            <section>
+              <h2>Steam installation</h2>
+              <ol class="tool-steps">
+                <li>Subscribe to Cookie Monster in the Steam Workshop. Start Cookie Clicker once.</li>
+                <li>Download the patcher and extract the archive.</li>
+                <li>Run the installer for your operating system.
+                  <dl class="platforms">
+                    <div><dt>macOS</dt><dd>Double-click <code>Install Cookie Monster Plus.command</code>.</dd></div>
+                    <div><dt>Windows</dt><dd>Double-click the <code>.bat</code> file.</dd></div>
+                    <div><dt>Linux</dt><dd>Run <code>python3 install_cookie_monster_plus.py</code>.</dd></div>
+                  </dl>
+                </li>
+                <li>Restart Cookie Clicker. The autoplay settings are in Options, under Cookie Monster.</li>
+              </ol>
+            </section>
+          </div>
           <details class="tool-details">
             <summary>Verification and removal</summary>
             <p>The patcher downloads the current build and checks every file against its published SHA-256 digest. It does not change your save.</p>
