@@ -170,7 +170,7 @@ test('the text is short: at most 25 words in a sentence, six sentences in a para
 test('the margin layout keeps the theme: thin rules, no shadow, no rounded corner', () => {
   assert.doesNotMatch(css, /box-shadow|border-radius:(?!0)|linear-gradient|radial-gradient/);
   // A margin item floats into the space on the right of the text column, on a wide screen only.
-  assert.match(css, /@media \(min-width:62rem\) \{\s*main > section \{ display:flow-root; padding-right:max\(calc\(var\(--side\) \+ var\(--side-gap\)\), calc\(100% - var\(--text\)\)\); \}\s*main > section > :is\(\.in-paper, \.side\) \{ float:right; clear:right; width:var\(--side\);/);
+  assert.match(css, /@container \(min-width:57rem\) \{\s*main > section \{ display:flow-root; padding-right:max\(calc\(var\(--side\) \+ var\(--side-gap\)\), calc\(100% - var\(--text\)\)\); \}\s*main > section > :is\(\.in-paper, \.side\) \{ float:right; clear:right; width:var\(--side\);/);
   assert.match(css, /\.statement \{[^}]*border-left:3px solid var\(--blue\); background:var\(--surface-blue\)/);
   // Figure colours come from theme tokens, so the two colour modes have them.
   for (const rule of css.match(/\.fig-[\w-]+ \{[^}]*\}/g)) assert.doesNotMatch(rule, /#[0-9a-f]{3,8}\b|rgb\(/i, rule);

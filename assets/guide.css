@@ -14,7 +14,7 @@
 /* The content uses the same frame as the masthead. On a wide screen a section has a text
    column and a margin column for its reference to the paper, its figures and its tables.
    On a narrow screen the margin items are in the text flow. */
-.tour { --text:43rem; --side:21rem; --side-gap:clamp(2rem, 5vw, 5rem); width:var(--site-frame-width, min(74rem, calc(100% - 5rem))); margin:0 auto; padding:clamp(1.25rem, 3vw, 2rem) 0 4rem; }
+.tour { container-type:inline-size; --text:43rem; --side:21rem; --side-gap:clamp(2rem, 5vw, 5rem); width:var(--site-frame-width, min(74rem, calc(100% - 5rem))); margin:0 auto; padding:clamp(1.25rem, 3vw, 2rem) 0 4rem; }
 main { font-family:var(--reading, var(--serif)); min-width:0; font-size:1.0625rem; line-height:1.65; }
 main p { margin:0 0 .95rem; }
 .contents { font:var(--text-ui)/1.5 var(--ui, var(--serif)); }
@@ -54,6 +54,25 @@ a:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
 .statement-title { font:700 var(--text-ui)/1.4 var(--ui); color:var(--blue-dark); text-align:left; }
 .statement .equation { margin:.5rem 0 .1rem; padding:0; background:transparent; }
 
+/* Set short formulas beside the rule when the text column has room for both.
+   The ascension equation needs the full measure at every width. */
+@container (min-width:36rem) {
+  section:not(#ascend) .statement {
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) 13rem;
+    column-gap:1.25rem;
+    align-content:center;
+  }
+  .statement .statement-title { margin:0 0 .3rem; }
+  .statement p + p { margin:0; text-align:left; text-wrap:pretty; }
+  section:not(#ascend) .statement .equation {
+    grid-area:1 / 2 / 3 / 3;
+    align-self:center;
+    border-left:1px solid var(--line-strong);
+    margin:0;
+  }
+}
+
 /* Margin items: the reference to the paper, and the figures and tables of a section. */
 .in-paper { margin:-.45rem 0 .85rem; font:var(--text-ui)/1.5 var(--ui, var(--serif)); color:var(--muted); text-align:left; -webkit-hyphens:manual; hyphens:manual; }
 .in-paper-label { margin-right:.4rem; color:var(--muted-strong); }
@@ -68,7 +87,7 @@ table.values td { font-variant-numeric:tabular-nums lining-nums; }
 table.values :is(th, td):not(:first-child) { text-align:right; }
 /* Wide screen: the text column is at most --text wide. A margin item floats into the space on
    its right, beside the place in the text where it is in the source. */
-@media (min-width:62rem) {
+@container (min-width:57rem) {
   main > section { display:flow-root; padding-right:max(calc(var(--side) + var(--side-gap)), calc(100% - var(--text))); }
   main > section > :is(.in-paper, .side) { float:right; clear:right; width:var(--side); margin-right:calc(-1 * (var(--side) + var(--side-gap))); }
   /* The reference follows the heading in the source. Lift it to the line of the heading. */
@@ -82,7 +101,7 @@ table.values :is(th, td):not(:first-child) { text-align:right; }
   main > section > .side { margin-top:.3rem; margin-bottom:1.1rem; }
 }
 /* Narrow screen: the list of sections follows the first paragraphs. */
-@media (max-width:61.99rem) {
+@container (width < 57rem) {
   .tour-start { display:flex; flex-direction:column; }
   .tour-start > .contents { order:1; margin:.4rem 0 1.2rem; }
   .side svg { margin-inline:auto; }

@@ -12,27 +12,27 @@
 }
 -->
 <section id="start" class="tour-start">
-<p class="tour-lead">In Orteil’s <cite>Cookie Clicker</cite>, you spend cookies on items that bake more cookies. Should you buy the next item now or save for a better one?</p>
-<p>This guide compares purchases, then covers golden cookies, heavenly chips and ascension. <a href="paper.pdf">The paper proves each rule</a> for a small model of the game. No rule has a proof for the whole game.</p>
+<p class="tour-lead">In Orteil’s <cite>Cookie Clicker</cite>, you can buy buildings to bake more cookies. Should you buy the next item or save for a better one?</p>
+<p>The same question comes up with golden cookies, heavenly chips and ascension. <a href="paper.pdf">The paper proves each rule</a> for a simplified model. In the full game, these rules are estimates.</p>
 <p><a href="tools.html">Cookie Monster+</a> uses these rules to play automatically.</p>
 </section>
 
 <section id="buy" data-title="What to buy next">
 {{in-paper: Theorem 2.1 | 3 ; Example 2.2 | 4 ; Theorem 2.4 | 5}}
-<p>The <dfn>income</dfn> \(c\) is the number of cookies that you receive in each second. Item \(i\) costs \(p_i\) cookies and adds \(\Delta_i\) to the income. You want two items, \(A\) and \(B\), and the bank holds neither price.</p>
-<p>With \(A\) first, you save \(p_A\) at the income \(c\), and then \(p_B\) at the income \(c + \Delta_A\). The two orders end with the same income and an empty bank, so the faster order is the better one.</p>
+<p>Your <dfn>income</dfn> \(c\) is the number of cookies you earn per second. Item \(i\) costs \(p_i\) cookies and adds \(\Delta_i\) to your income. You want two items, \(A\) and \(B\), but you cannot afford either yet.</p>
+<p>To buy \(A\) first, you save \(p_A\) at income \(c\), then \(p_B\) at income \(c + \Delta_A\). Either order leaves you with the same income and an empty bank. Choose the faster order.</p>
 <div class="statement"><p class="statement-title">Rule 1</p><p>Buy \(A\) first if \(E_A &lt; E_B\), where</p>
 \[ E_i = \frac{p_i}{c} + \frac{p_i}{\Delta_i}. \]</div>
 <figure class="side">{{fig:orders}}<figcaption>Rule 1 and the fastest order for the three items.</figcaption></figure>
-<p>The first part of \(E_i\) is the time to save for the item. The second part is the <dfn>payback time</dfn>, in which the item earns its price. At an income of 100, an item of 1,000 cookies that adds 10 has \(E = 10 + 100 = 110\) seconds. An item of 5,000 cookies that adds 80 has \(E = 50 + 62.5 = 112.5\) seconds, so it goes second.</p>
+<p>The first term of \(E_i\) is the time you need to save for the item. The second is the <dfn>payback time</dfn>, the time the item needs to earn back its price. At an income of 100, an item of 1,000 cookies that adds 10 has \(E = 10 + 100 = 110\) seconds. An item of 5,000 cookies that adds 80 has \(E = 50 + 62.5 = 112.5\) seconds, so it goes second.</p>
 <p>With three items the rule can lose time. Start with an income of 1 and an empty bank. The items A, B and C cost 3, 5 and 6 cookies and add 1, 4 and 6. The rule buys A, B, C in \(13/2\) seconds. The order B, C, A takes \(356/55\) seconds, which is 0.4% less.</p>
 <p>For a fixed list of items, a method that goes through the sets of bought items finds the fastest order. In the game each purchase changes other prices and gains, so Rule 1 is an estimate there.</p>
-<p>If the bank holds each price but not the two together, buy the item with the larger \(\Delta_i\) first.</p>
+<p>If you can afford either item but cannot buy both, buy the one with the larger \(\Delta_i\) first.</p>
 </section>
 
 <section id="golden" data-title="Golden cookies and the bank">
 {{in-paper: Theorem 3.1 | 6 ; Lemma 3.2 | 7}}
-<p>A <dfn>golden cookie</dfn> appears at random times, and a click on it gives one of several effects. The effect <dfn>Lucky</dfn> pays</p>
+<p>A <dfn>golden cookie</dfn> appears at random. Click it to get one of several effects. One of them, <dfn>Lucky</dfn>, pays</p>
 \[ \min(0.15\,b,\ 900\,c) + 13 \]
 <p>cookies. Here \(b\) is the bank, and \(c\) is the <dfn>production</dfn>: the cookies that your buildings bake in each second. Up to a bank of 6,000 seconds of production, the payout is 15% of the bank. So each cookie in the bank earns a part of each Lucky payout.</p>
 <figure class="side">{{fig:lucky}}<figcaption>The Lucky payout against the bank, each in seconds of production.</figcaption></figure>
@@ -45,7 +45,7 @@
 
 <section id="chips" data-title="Heavenly chips">
 {{in-paper: Theorem 4.1 | 8 ; Example 4.2 | 9}}
-<p>You can <dfn>ascend</dfn> at any time. An ascension ends the <dfn>run</dfn>: you lose the bank, the buildings and the upgrades. In return you get <dfn>prestige</dfn>, and each new level of prestige gives one <dfn>heavenly chip</dfn>. Chips buy upgrades that stay through each later ascension.</p>
+<p>You can <dfn>ascend</dfn> at any time. Ascension ends the <dfn>run</dfn>. You lose your bank, buildings and upgrades. In return you gain <dfn>prestige</dfn> and one <dfn>heavenly chip</dfn> for each new prestige level. Spend these chips on upgrades that last through later ascensions.</p>
 <p>Upgrade \(j\) costs \(p_j\) chips and multiplies the speed of each later run by \(m_j\). A higher speed brings new chips faster, so an early upgrade shortens the wait for each later one.</p>
 <div class="statement"><p class="statement-title">Rule 3</p><p>If each chip costs the same effort, buy the upgrades in the order of decreasing</p>
 \[ \rho_j = \frac{1 - 1/m_j}{p_j}. \]</div>
