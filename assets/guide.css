@@ -116,6 +116,23 @@ table.values :is(th, td):not(:first-child) { text-align:right; }
   .side svg { margin-inline:auto; }
 }
 
+/* Each example keeps its own diagram alongside the relevant calculation. */
+.minigame { padding-block:.5rem; }
+.minigame + .minigame { padding-top:1.125rem; border-top:1px solid var(--line); }
+.minigame h3 { margin:0 0 .45rem; font:700 1.0625rem/1.4 var(--reading); }
+.minigame .equation { margin-block:.825rem; }
+@container (min-width:57rem) {
+  main > #minigames { padding-right:0; }
+  .minigame {
+    display:grid;
+    grid-template-columns:minmax(0, var(--text)) var(--side);
+    column-gap:var(--side-gap);
+    align-items:center;
+  }
+  .minigame .side { margin-block:.25rem .875rem; }
+  .minigame .side svg { margin-inline:auto; }
+}
+
 /* Figures: calculated SVG on the theme tokens. */
 .fig-edge { stroke:var(--line-strong); stroke-width:1.4; fill:none; }
 .fig-accent { stroke:var(--blue); stroke-width:1.8; fill:none; }

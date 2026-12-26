@@ -4,7 +4,7 @@
 import {
   GODZAMOK_BONUS, LOANS, THREE_ITEMS, achievementValue, checkerboard, chipOrderTime,
   completionTimeSaved, fastestSchedule, fractionValue, godzamokBuff, indexRuleOrder,
-  optimalRunMultiplier, scheduleTime, wrinklerFactor,
+  optimalRunMultiplier, refillSeconds, scheduleTime, wrinklerFactor,
 } from '../assets/cookie-math.mjs';
 
 const round = (value) => Math.round(value * 100) / 100;
@@ -102,7 +102,34 @@ function garden() {
   return svg(336, 192, 'A garden plot of 6 by 6 tiles. Parent A and parent B are on every second tile, like the dark squares of a chessboard: A in the columns 1, 3 and 5, B in the columns 2, 4 and 6. The other 18 tiles are empty, and each of them touches an A tile and a B tile.', parts.join(''));
 }
 
-export const figures = { orders, lucky, godzamok, garden };
+// Each path adds the same 53 magic. Sample the refill formula in single units of magic.
+function refill() {
+  const x = minutes => 29 + minutes * 7;
+  const y = magic => 155 - magic * 1.75;
+  const parts = [label([12, 13], 'Magic', 'fig-text-note fig-text', 'start')];
+  for (const level of [0, 19, 53, 72]) {
+    parts.push(line([x(0), y(level)], [x(41), y(level)], 'fig-edge'));
+    parts.push(label([x(0) - 6, y(level) + 4], level, 'fig-text fig-text-note', 'end'));
+  }
+  for (const t of [0, 10, 20, 30, 40]) {
+    parts.push(line([x(t), y(0)], [x(t), y(0) + 4], 'fig-edge'));
+    parts.push(label([x(t), 174], t, 'fig-text fig-text-note'));
+  }
+  parts.push(label([x(20), 193], 'Minutes', 'fig-text fig-text-note'));
+  for (const start of [0, 19]) {
+    const points = Array.from({ length: 54 }, (_, i) => [
+      x(refillSeconds(start, start + i, 72) / 60), y(start + i)
+    ]);
+    const [end, height] = points.at(-1);
+    parts.push(path(points, start ? 'fig-accent fig-thick' : 'fig-warm'));
+    parts.push(node(points[0]), node(points.at(-1)));
+    const minutes = number(refillSeconds(start, start + 53, 72) / 60);
+    parts.push(label([end, height - 9], `${minutes} min`, 'fig-text', start ? 'middle' : 'end'));
+  }
+  return svg(336, 198, 'Time to recover 53 magic. From 19 to 72 takes about 23 minutes. From zero to 53 takes about 40 minutes.', parts.join(''));
+}
+
+export const figures = { orders, lucky, godzamok, refill, garden };
 
 // ---------- tables ----------
 export const CHIP_EXAMPLE = [

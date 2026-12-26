@@ -107,14 +107,30 @@
 </section>
 
 <section id="minigames" data-title="Grimoire, Garden and Stock Market">
+<div class="minigame">
+<div>
+<h3>When to cast a spell</h3>
 <p>In the Grimoire, magic \(m\) fills at the rate \(\kappa\sqrt{m}\), with a fixed number \(\kappa\). To fill from \(a\) to \(a + C\) takes</p>
 \[ \frac{2}{\kappa}\left(\sqrt{a + C} - \sqrt{a}\right) \]
 <p>seconds, and this time decreases when \(a\) increases. So cast a spell at full magic. With a maximum of 72 and a spell that costs 53, the spell is then ready each 23 minutes. From empty magic it is ready each 40 minutes.</p>
-<figure class="side">{{fig:garden}}<figcaption>The full garden plot. Each empty tile touches parent A and parent B.</figcaption></figure>
+</div>
+<figure class="side">{{fig:refill}}<figcaption>The time to regain 53 magic from two starting levels.</figcaption></figure>
+</div>
+<div class="minigame">
+<div>
+<h3>Where to plant the parents</h3>
 <p>In the Garden, a new plant grows by mutation in an empty tile next to its parent plants. Use every second tile, like the dark squares of a chessboard. Plant parent A on the dark squares of the columns 1, 3 and 5. Plant parent B on the dark squares of the columns 2, 4 and 6. Then each empty tile touches the two parents, on each plot of at least 2 by 2 tiles.</p>
+</div>
+<figure class="side">{{fig:garden}}<figcaption>The full garden plot. Each empty tile touches parent A and parent B.</figcaption></figure>
+</div>
+<div class="minigame">
+<div>
+<h3>Trading and loans</h3>
 <p>In the Stock Market, the price of good \(i\) moves around the resting value \(R_i = 10 + 10\,i + (\ell - 1)\). Here \(i\) counts the goods from 0, and \(\ell\) is the level of the Bank building. A purchase costs up to 20% extra. So a purchase below \(0.6\,R_i\) and a sale at \(R_i\) return at least \(1/(0.6 \times 1.2) - 1 = 38.9\%\). The wait for these prices can be long.</p>
-<figure class="side">{{table:loans}}<figcaption>The three loans. The down payment is a share of the bank.</figcaption></figure>
 <p>The offices of the Stock Market open three loans. A loan multiplies production for a time, and then it divides production for a longer time. If the run ends before the boost ends, the penalty does not come. So take a loan near the end of a run.</p>
+</div>
+<figure class="side">{{table:loans}}<figcaption>The three loans. The down payment is a share of the bank.</figcaption></figure>
+</div>
 </section>
 
 <section id="about">

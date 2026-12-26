@@ -87,9 +87,9 @@ test('mathematics is native MathML with no TeX left over', () => {
   assert.equal((html.match(/<div class="equation" role="group" aria-label="Formula" tabindex="0">/g) || []).length, (html.match(/<math display="block"/g) || []).length);
 });
 
-test('each section has one margin item beside its text, and five have a reference to the paper', () => {
+test('the margin illustrates every section and links five to the paper', () => {
   const pages = JSON.parse(source.match(/^<!--page\s*([\s\S]*?)-->/)[1]).paper.pages;
-  const expected = { buy: 1, golden: 1, chips: 1, ascend: 1, achievements: 1, godzamok: 1, wrath: 1, minigames: 2 };
+  const expected = { buy: 1, golden: 1, chips: 1, ascend: 1, achievements: 1, godzamok: 1, wrath: 1, minigames: 3 };
   for (const id of sections) {
     const body = html.match(new RegExp(`<section id="${id}">([\\s\\S]*?)</section>`))[1];
     const items = [...body.matchAll(/<figure class="side">([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
@@ -108,7 +108,7 @@ test('each section has one margin item beside its text, and five have a referenc
     }
   }
   assert.equal((html.match(/<a href="paper\.pdf#page=\d+">/g) || []).length, 11);
-  assert.deepEqual(Object.keys(figures), ['orders', 'lucky', 'godzamok', 'garden']);
+  assert.deepEqual(Object.keys(figures), ['orders', 'lucky', 'godzamok', 'refill', 'garden']);
   assert.deepEqual(Object.keys(tables), ['chips', 'vstar', 'achievements', 'wrinklers', 'loans']);
 });
 
@@ -145,6 +145,10 @@ test('the numbers of the text are the calculated numbers', () => {
   quoted(`more than about ${Math.floor(STAGE_THRESHOLD)} times`, 'pledge');
   quoted(`ready each ${number(refillSeconds(19, 72) / 60)} minutes`, 'full magic');
   quoted(`ready each ${number(refillSeconds(0, 53) / 60)} minutes`, 'empty magic');
+  for (const from of [0, 19]) {
+    const minutes = number(refillSeconds(from, from + 53, 72) / 60);
+    assert.ok(figures.refill().includes(`>${minutes} min</text>`));
+  }
   quoted(`= ${number(100 * marketReturn(), 1)}\\%`, 'market');
   // The tables in the margin hold calculated numbers.
   for (const beta of BETAS) assert.ok(html.includes(`<td>${beta}</td><td>×${number(optimalRunMultiplier(beta), 2)}</td><td>×${number(Math.cbrt(optimalRunMultiplier(beta)), 2)}</td>`), `v* at ${beta}`);
