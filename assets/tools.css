@@ -1,0 +1,13 @@
+/* Keep the installation prerequisites beside the Steam steps on roomy screens. */
+.tool-list { grid-template-columns:minmax(0, 1fr); }
+.tool-card-heading { align-items:center; flex-wrap:wrap; padding-top:0; }
+.tool-actions { padding:0; }
+.tool-card > p { padding-bottom:1.25rem; }
+.tool-card > h2 { margin:1rem 0 .5rem; color:var(--ink); }
+.tools-note { margin-bottom:1rem; }
+@media (min-width:60rem) {
+  .tool-card { display:flow-root; }
+  .tools-note { float:right; width:33%; margin:1.25rem 0 1rem 2rem; }
+  .tool-details { clear:both; }
+  .tool-steps { display:flow-root; padding-inline:2rem 0; }
+}

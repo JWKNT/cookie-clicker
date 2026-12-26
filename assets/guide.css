@@ -14,14 +14,16 @@
 /* The content uses the same frame as the masthead. On a wide screen a section has a text
    column and a margin column for its reference to the paper, its figures and its tables.
    On a narrow screen the margin items are in the text flow. */
-.tour { --text:43rem; --side:21rem; --side-gap:3.25rem; width:var(--site-frame-width, min(74rem, calc(100% - 5rem))); margin:0 auto; padding:clamp(1.25rem, 3vw, 2rem) 0 4rem; }
+.tour { --text:43rem; --side:21rem; --side-gap:clamp(2rem, 5vw, 5rem); width:var(--site-frame-width, min(74rem, calc(100% - 5rem))); margin:0 auto; padding:clamp(1.25rem, 3vw, 2rem) 0 4rem; }
 main { font-family:var(--reading, var(--serif)); min-width:0; font-size:1.0625rem; line-height:1.65; }
 main p { margin:0 0 .95rem; }
 .contents { font:var(--text-ui)/1.5 var(--ui, var(--serif)); }
-.contents-title { margin:0 0 .35rem; color:var(--muted); }
+.contents-title { margin:0 0 .35rem; color:var(--muted-strong); font-weight:700; }
 .contents ol { margin:0; padding-left:1.5em; }
 .contents li { margin:.15rem 0; }
-.contents a { text-decoration-color:var(--line-strong); }
+.contents li::marker { color:var(--muted); font-variant-numeric:tabular-nums; }
+.contents a { text-decoration:none; }
+.contents a:hover, .contents a:focus-visible { text-decoration:underline; color:var(--blue); }
 main h2 { font-family:var(--reading, var(--serif)); }
 section { scroll-margin-top:1.5rem; padding:1.6rem 0 .75rem; border-top:1px solid var(--line); }
 section:first-child { border-top:0; padding-top:0; }
@@ -49,7 +51,7 @@ a:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
 /* A rule of the guide. */
 .statement { margin:1.1rem 0 1.2rem; padding:.8rem 1.1rem .85rem; border-left:3px solid var(--blue); background:var(--surface-blue); }
 .statement p { margin:.4rem 0; }
-.statement-title { font:700 var(--text-ui)/1.4 var(--sans); color:var(--blue-dark); text-align:left; }
+.statement-title { font:700 var(--text-ui)/1.4 var(--ui); color:var(--blue-dark); text-align:left; }
 .statement .equation { margin:.5rem 0 .1rem; padding:0; background:transparent; }
 
 /* Margin items: the reference to the paper, and the figures and tables of a section. */
@@ -70,7 +72,13 @@ table.values :is(th, td):not(:first-child) { text-align:right; }
   main > section { display:flow-root; padding-right:max(calc(var(--side) + var(--side-gap)), calc(100% - var(--text))); }
   main > section > :is(.in-paper, .side) { float:right; clear:right; width:var(--side); margin-right:calc(-1 * (var(--side) + var(--side-gap))); }
   /* The reference follows the heading in the source. Lift it to the line of the heading. */
-  main > section > .in-paper { margin-top:-2.4rem; margin-bottom:.9rem; }
+  main > section > .in-paper {
+    display:grid; grid-template-columns:auto 1fr; gap:.2rem .75rem;
+    margin-top:-2.4rem; margin-bottom:.9rem;
+  }
+  .in-paper-label { font-weight:700; }
+  .in-paper-item { grid-column:2; }
+  .in-paper-item > [aria-hidden] { display:none; }
   main > section > .side { margin-top:.3rem; margin-bottom:1.1rem; }
 }
 /* Narrow screen: the list of sections follows the first paragraphs. */

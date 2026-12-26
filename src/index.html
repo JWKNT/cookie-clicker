@@ -1,7 +1,7 @@
 <!--page
 {
   "title": "Cookie Clicker",
-  "description": "Four decisions return through a game of Cookie Clicker: what to buy next, how many cookies to keep for golden cookies, how to spend heavenly chips, and when to ascend. A rule for each decision, with its reason and an example.",
+  "description": "When should you buy an item, save for a golden cookie, spend heavenly chips or ascend? Each rule includes a worked example.",
   "summary": "A guide to four choices in Cookie Clicker: what to buy, how many cookies to keep, how to spend heavenly chips and when to ascend.",
   "nav": [
     { "label": "Guide", "href": "./", "current": true },
@@ -12,8 +12,9 @@
 }
 -->
 <section id="start" class="tour-start">
-<p class="tour-lead"><cite>Cookie Clicker</cite> is a game by Orteil in which cookies buy items that bake more cookies. Four decisions return through the whole game. They are: what to buy next, how many cookies to keep for golden cookies, how to spend heavenly chips, and when to ascend. <a href="paper.pdf">Each decision has a rule that is exact in a small model of the game</a>.</p>
-<p>No rule is proved for the whole game. The mod Cookie Monster+ plays by these rules, and the <a href="tools.html">Tools</a> page installs it.</p>
+<p class="tour-lead">In Orteil’s <cite>Cookie Clicker</cite>, you spend cookies on items that bake more cookies. Should you buy the next item now or save for a better one?</p>
+<p>This guide compares purchases, then covers golden cookies, heavenly chips and ascension. <a href="paper.pdf">The paper proves each rule</a> for a small model of the game. No rule has a proof for the whole game.</p>
+<p><a href="tools.html">Cookie Monster+</a> uses these rules to play automatically.</p>
 </section>
 
 <section id="buy" data-title="What to buy next">
@@ -22,8 +23,8 @@
 <p>With \(A\) first, you save \(p_A\) at the income \(c\), and then \(p_B\) at the income \(c + \Delta_A\). The two orders end with the same income and an empty bank, so the faster order is the better one.</p>
 <div class="statement"><p class="statement-title">Rule 1</p><p>Buy \(A\) first if \(E_A &lt; E_B\), where</p>
 \[ E_i = \frac{p_i}{c} + \frac{p_i}{\Delta_i}. \]</div>
-<p>The first part of \(E_i\) is the time to save for the item. The second part is the <dfn>payback time</dfn>, in which the item earns its price. At an income of 100, an item of 1,000 cookies that adds 10 has \(E = 10 + 100 = 110\) seconds. An item of 5,000 cookies that adds 80 has \(E = 50 + 62.5 = 112.5\) seconds, so it goes second.</p>
 <figure class="side">{{fig:orders}}<figcaption>Rule 1 and the fastest order for the three items.</figcaption></figure>
+<p>The first part of \(E_i\) is the time to save for the item. The second part is the <dfn>payback time</dfn>, in which the item earns its price. At an income of 100, an item of 1,000 cookies that adds 10 has \(E = 10 + 100 = 110\) seconds. An item of 5,000 cookies that adds 80 has \(E = 50 + 62.5 = 112.5\) seconds, so it goes second.</p>
 <p>With three items the rule can lose time. Start with an income of 1 and an empty bank. The items A, B and C cost 3, 5 and 6 cookies and add 1, 4 and 6. The rule buys A, B, C in \(13/2\) seconds. The order B, C, A takes \(356/55\) seconds, which is 0.4% less.</p>
 <p>For a fixed list of items, a method that goes through the sets of bought items finds the fastest order. In the game each purchase changes other prices and gains, so Rule 1 is an estimate there.</p>
 <p>If the bank holds each price but not the two together, buy the item with the larger \(\Delta_i\) first.</p>

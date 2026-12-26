@@ -21,6 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/reader.css?v=20261009-reading-folio">
+    <link rel="stylesheet" href="assets/tools.css">
   </head>
   <body>
     <a class="skip-link" href="#downloads">Skip to downloads</a>
@@ -40,7 +41,7 @@
 
     <main class="tools-shell">
       <section class="tools-intro">
-        <h1>Cookie Monster+</h1>
+        <h1>Cookie Monster+ patcher</h1>
       </section>
 
       <section class="tool-list" id="downloads" aria-label="Downloads">
@@ -48,24 +49,28 @@
           <header class="tool-card-heading">
             <div>
               <p class="tool-version">v2.053.21 · 273 KB</p>
-              <h2>Cookie Monster+ patcher</h2>
+            </div>
+            <div class="tool-actions">
+              <a class="primary-action" href="https://github.com/JWKNT/cookie-clicker/releases/download/v2.053.21/Cookie-Monster-Plus-Patcher-v2.053.21.zip">Download patcher</a>
+              <a href="https://github.com/JWKNT/cookie-clicker/releases/tag/v2.053.21">Release notes</a>
+              <a href="https://github.com/JWKNT/cookie-clicker/tree/main/source/cookie-monster-plus">Source</a>
             </div>
           </header>
-          <p>This tool installs Cookie Monster+ as a local mod beside Cookie Monster. Cookie Monster+ plays by the rules in the <a href="./">guide</a>. It clicks, buys, manages every minigame and plans its ascensions. Each system has a switch in the settings. Version 2.053.21 corrects the ascension planner and the Godzamok trades. It buys on every frame, keeps the game at full speed while its window is hidden, and spends heavenly chips on the Unshackled upgrades. The release notes list each change.</p>
+          <p>Cookie Monster+ adds autoplay to Cookie Monster. It follows the <a href="./">guide</a> to buy items and plan ascensions. You can switch clicking, purchases and each minigame on or off.</p>
+          <aside class="tools-note">
+            <h2>Before installing</h2>
+            <p>Use Python 3.9 or newer. Back up your save and turn off other autoplay mods. Two mods that buy and click at the same time can interfere.</p>
+          </aside>
+          <h2>Steam installation</h2>
           <ol class="tool-steps">
             <li>Subscribe to Cookie Monster in the Steam Workshop. Start Cookie Clicker once.</li>
             <li>Download the patcher and extract the archive.</li>
             <li>Double-click <code>Install Cookie Monster Plus.command</code> on macOS or the <code>.bat</code> file on Windows. On Linux, run <code>python3 install_cookie_monster_plus.py</code>.</li>
             <li>Restart Cookie Clicker. The autoplay settings are in Options, under Cookie Monster.</li>
           </ol>
-          <div class="tool-actions">
-            <a class="primary-action" href="https://github.com/JWKNT/cookie-clicker/releases/download/v2.053.21/Cookie-Monster-Plus-Patcher-v2.053.21.zip">Download patcher</a>
-            <a href="https://github.com/JWKNT/cookie-clicker/releases/tag/v2.053.21">Release notes</a>
-            <a href="https://github.com/JWKNT/cookie-clicker/tree/main/source/cookie-monster-plus">Source</a>
-          </div>
           <details class="tool-details">
             <summary>Verification and removal</summary>
-            <p>The patcher downloads the current build and checks every file against its published SHA-256 digest. It does not change your save. Python 3.9 or newer is necessary.</p>
+            <p>The patcher downloads the current build and checks every file against its published SHA-256 digest. It does not change your save.</p>
             <p>If the patcher does not find the game, drag the Cookie Clicker folder into its window. If macOS blocks the file, Control-click it and select Open.</p>
             <p>Run the patcher with <code>--verify</code> to check an installation, or with <code>--uninstall</code> to remove Cookie Monster+. An earlier copy moves to <code>mods/.cookie-monster-plus-backups</code>. The Workshop copy of Cookie Monster stays unchanged. If both mods are on, only Cookie Monster+ runs.</p>
             <p class="tool-hash"><span>SHA-256</span> <code>2ff91611596da4032f1dcffaed209b0ab1805520b5da16790876777fb949b7a7</code></p>
@@ -77,17 +82,16 @@
             <p>The mod does not stay installed after you reload the page.</p>
           </details>
           <details class="tool-details">
+            <summary>Changes in 2.053.21</summary>
+            <p>This version corrects the ascension planner and the Godzamok trades. It buys on every frame and runs at full speed when you hide the game window. It also spends heavenly chips on the Unshackled upgrades.</p>
+          </details>
+          <details class="tool-details">
             <summary>Build from source</summary>
             <p>The folder <code>source/cookie-monster-plus</code> contains the full source. Node.js 22 or newer is necessary.</p>
             <p>Run <code>npm ci</code>, <code>npm test</code> and <code>npm run build:mod</code> in that folder. The build writes <code>mod/main.js</code>, which is identical to the published file.</p>
           </details>
         </article>
       </section>
-
-      <aside class="tools-note">
-        <h2>Before installing</h2>
-        <p>Keep a copy of your save before you install any mod. Turn off other autoplay mods, because two mods that buy and click at the same time interfere.</p>
-      </aside>
     </main>
 
   </body>

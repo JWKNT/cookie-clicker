@@ -18,7 +18,7 @@ import temml from 'temml';
 import { figures, tables } from './src/figures.mjs';
 
 const ROOT = 'https://jehlp.net/cookie-clicker/';
-const VERSION = { theme: '20261108-justify', guide: '20261113-margin' };
+const VERSION = { theme: '20261108-justify', guide: '20261225-margin' };
 const root = new URL('./', import.meta.url);
 
 const escapeHtml = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
